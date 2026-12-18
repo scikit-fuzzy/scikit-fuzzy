@@ -1,0 +1,5 @@
+Bug fixes
+---------
+
+- Return zero for the derivative of ``gbellmf`` with respect to ``b``
+  at the center when ``b`` is positive.

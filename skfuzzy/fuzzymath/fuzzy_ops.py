@@ -843,7 +843,9 @@ def partial_dmf(x, mf_name, mf_parameter_dict, partial_parameter):
                       (a**3. * (d**(2. * b) + 1)**2.))
 
         elif partial_parameter == 'b':
-            result = (-1 * (2 * d**(2. * b) * np.log(d)) /
+            # At the center the membership is constant for positive b.
+            log_d = np.log(np.where((d == 0) & (b > 0), 1., d))
+            result = (-1 * (2 * d**(2. * b) * log_d) /
                       ((d**(2. * b) + 1)**2.))
 
         elif partial_parameter == 'c':
