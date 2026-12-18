@@ -493,3 +493,13 @@ def test_partial_dmf_sigmoid():
 
 if __name__ == "__main__":
     np.testing.run_module_suite()
+
+
+def test_partial_dmf_gbell_at_center():
+    params = {'a': 2., 'b': 1.5, 'c': 3.}
+    with np.errstate(divide='raise', invalid='raise'):
+        assert partial_dmf(3., 'gbellmf', params, 'b') == 0.
+        x = np.array([2., 3., 4.])
+        result = partial_dmf(x, 'gbellmf', params, 'b')
+    expected = -2 * 0.5**3 * np.log(0.5) / (1 + 0.5**3)**2
+    assert_allclose(result, [expected, 0., expected])
